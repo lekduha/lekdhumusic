@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>LEKDHUMUSIC — Cinta Sholawat | Harmoni Religi & Modern</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0D10',
+                        charcoal: '#141820',
+                        charcoalLight: '#1E2430',
+                        goldPrimary: '#D4AF37',
+                        goldLight: '#F3E5AB',
+                        goldDark: '#AA7C11',
+                        ivory: '#F8F6F0'
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS untuk Gradien Emas, Pola Geometris Islami & Pembatasan Ukuran SVG Mobile -->
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #0B0D10;
+            color: #F8F6F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Pengaman Ukuran Eksplisit Semua SVG (Mencegah SVG Membesar Penuh Layar di HP) */
+        svg {
+            max-width: 100%;
+            height: auto;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .navbar-logo-svg {
+            width: 26px !important;
+            height: 26px !important;
+            max-width: 26px !important;
+            max-height: 26px !important;
+        }
+
+        .hero-emblem-wrap {
+            width: 78px;
+            height: 78px;
+        }
+
+        .hero-emblem-svg {
+            width: 44px !important;
+            height: 44px !important;
+            max-width: 44px !important;
+            max-height: 44px !important;
+        }
+
+        .floating-icon-svg {
+            width: 18px !important;
+            height: 18px !important;
+            max-width: 18px !important;
+            max-height: 18px !important;
+        }
+
+        /* Pengaman Ukuran Eksplisit Slot Logo Kustom di Bagian Atas */
+        .custom-brand-logo {
+            width: 600px;
+            max-width: 100%;
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 640px) {
+            .custom-brand-logo {
+                max-width: 420px;
+                height: 140px;
+            }
+        }
+
+        /* Skala Tipografi Responsif Mobile-First */
+        .hero-title-main {
+            font-size: clamp(2rem, 8.5vw, 4.5rem);
+            line-height: 1.12;
+        }
+
+        .hero-title-sub {
+            font-size: clamp(1.35rem, 5.2vw, 2.85rem);
+            line-height: 1.25;
+        }
+
+        .section-title {
+            font-size: clamp(1.65rem, 5.5vw, 2.5rem);
+            line-height: 1.25;
+        }
+
+        /* Teks Gradien Emas Mewah */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Tombol Gradien Emas */
+        .btn-gold {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B8860B 100%);
+            color: #0B0D10;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+            min-height: 48px;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(212, 175, 55, 0.45);
+            filter: brightness(1.05);
+        }
+
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+
+        /* Bingkai & Efek Hover Kartu */
+        .luxury-card {
+            background: linear-gradient(145deg, #161B23 0%, #101319 100%);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        @media (hover: hover) {
+            .luxury-card:hover {
+                border-color: rgba(212, 175, 55, 0.65);
+                transform: translateY(-5px);
+                box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.12);
+            }
+        }
+
+        /* Mencegah Auto-Zoom pada Input Form di iOS Safari (wajib >= 16px) */
+        @media screen and (max-width: 768px) {
+            input[type="text"],
+            input[type="date"],
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+        }
+
+        /* Pola Latar Belakang Geometris Islami Halus */
+        .islamic-pattern {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+                              radial-gradient(rgba(212, 175, 55, 0.05) 1px, #0B0D10 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Animasi Equalizer Musik */
+        @keyframes eqBar {
+            0%, 100% { height: 5px; }
+            50% { height: 18px; }
+        }
+        .eq-bar {
+            width: 3px;
+            background: linear-gradient(to top, #AA7C11, #F3E5AB);
+            border-radius: 999px;
+            animation: eqBar 1.1s ease-in-out infinite;
+        }
+        .eq-bar.paused {
+            animation-play-state: paused;
+            height: 6px !important;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+        .eq-bar:nth-child(5) { animation-delay: 0.35s; }
+    </style>
+</head>
+<body class="islamic-pattern antialiased selection:bg-goldPrimary selection:text-obsidian">
+
+    <!-- ===================================================================== -->
+    <!-- PENGATURAN UTAMA (SILAKAN UBAH NOMOR WA, HARGA, MUSIK & ALAMAT)        -->
+    <!-- ===================================================================== -->
+    <script>
+        const CONFIG = {
+            brandName: "LEKDHUMUSIC",
+            tagline: "CINTA SHOLAWAT",
+            // Ganti nomor WhatsApp di bawah ini dengan format 628xxx (tanpa tanda + atau spasi)
+            whatsappNumber: "6285606956735",
+            // Nomor tampilan yang terlihat di halaman web
+            displayPhone: "+62 856-06956735",
+            instagramHandle: "@lekdhumusic.official",
+            youtubeChannel: "LEKDHUMUSIC Official",
+            address: "Kec. Ngrambe, Kabupaten Ngawi, Jawa Timur 63263",
+            googleMapsUrl: "https://maps.google.com/?q=Ngrambe,Ngawi,Jawa+Timur",
+            // File MP3/Audio Sholawat Instrumental Opsional (kosongkan "" untuk memakai melodi sintetis Web Audio API bawaan)
+            customAudioUrl: "",
+            // Daftar Harga Paket (Mudah diubah sesuai kebutuhan)
+            prices: {
+                paket1: "Rp 1.500.000",
+                paket2: "Rp 2.500.000",
+                paket3: "Rp 4.500.000"
+            }
+        };
+    </script>
+
+    <!-- Elemen Audio Fallback jika customAudioUrl diisi -->
+    <audio id="bg-audio-element" loop preload="auto" playsinline></audio>
+
+    <!-- ===================================================================== -->
+    <!-- NAVBAR / NAVIGASI ATAS                                                -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-goldPrimary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 py-2.5">
+                <!-- Nama Brand Teks Rapi di Navbar -->
+                <a href="#beranda" class="flex flex-col justify-center group">
+                    <span class="font-cinzel font-bold text-base sm:text-xl tracking-wider text-gold-gradient leading-none">
+                        LEKDHUMUSIC
+                    </span>
+                    <span class="text-[10px] sm:text-[11px] tracking-[0.22em] text-goldLight/80 uppercase font-medium mt-1">
+                        Cinta Sholawat
+                    </span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ivory/85">
+                    <a href="#beranda" class="hover:text-goldPrimary transition">Beranda</a>
+                    <a href="#layanan" class="hover:text-goldPrimary transition">Layanan</a>
+                    <a href="#paket" class="hover:text-goldPrimary transition">Paket & Harga</a>
+                    <a href="#repertoar" class="hover:text-goldPrimary transition">Repertoar</a>
+                    <a href="#lokasi" class="hover:text-goldPrimary transition">Lokasi</a>
+                    <a href="#kontak" class="btn-gold px-5 py-2.5 rounded-full font-semibold text-xs uppercase tracking-wider flex items-center">
+                        Booking Jadwal
+                    </a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden min-w-[44px] min-h-[44px] p-2.5 rounded-xl border border-goldPrimary/30 text-goldPrimary hover:bg-charcoal active:scale-95 transition flex items-center justify-center">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal/95 backdrop-blur-lg border-b border-goldPrimary/25 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#beranda" class="mobile-nav-link block py-3 px-4 rounded-xl hover:bg-charcoalLight text-ivory font-medium">Beranda</a>
+            <a href="#layanan" class="mobile-nav-link block py-3 px-4 rounded-xl hover:bg-charcoalLight text-ivory font-medium">Layanan Unggulan</a>
+            <a href="#paket" class="mobile-nav-link block py-3 px-4 rounded-xl hover:bg-charcoalLight text-ivory font-medium">Daftar Paket & Harga</a>
+            <a href="#repertoar" class="mobile-nav-link block py-3 px-4 rounded-xl hover:bg-charcoalLight text-ivory font-medium">Repertoar Sholawat</a>
+            <a href="#lokasi" class="mobile-nav-link block py-3 px-4 rounded-xl hover:bg-charcoalLight text-ivory font-medium">Lokasi & Maps</a>
+            <a href="#kontak" class="mobile-nav-link block text-center btn-gold py-3.5 rounded-xl font-bold mt-3 flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Booking Sekarang
+            </a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 1. HERO SECTION                                                       -->
+    <!-- ===================================================================== -->
+    <section id="beranda" class="relative pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Efek Cahaya Emas Latar Belakang -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- SLOT LOGO KUSTOM -->
+                <div class="mx-auto mb-6 flex flex-col items-center justify-center">
+                    <div id="custom-top-logo"
+                        class="w-[600px] max-w-full h-[160px] sm:h-[150px] mx-auto overflow-hidden rounded-2xl flex items-center justify-center drop-shadow-[0_6px_20px_rgba(212,175,55,0.28)]">
+                        <img src="https://lh3.googleusercontent.com/d/1r8k4Abz-VN-tPZwVsPTuile3fw3aV0Qk"
+                             alt="Logo LEKDHUMUSIC Cinta Sholawat"
+                             class="w-[600px] max-w-full h-auto mx-auto object-contain"
+                             onerror="this.parentElement.style.display='none'; document.getElementById('logo-upload-slot').classList.remove('hidden');">
+                    </div>
+                    <!-- Kotak Placeholder Elegan (Muncul otomatis jika gambar belum dimuat) -->
+                    <div id="logo-upload-slot" class="hidden px-6 py-3.5 rounded-2xl border border-dashed border-goldPrimary/45 bg-charcoal/70 text-center max-w-[260px] sm:max-w-[300px]">
+                        <span class="block font-cinzel text-xs font-bold tracking-widest text-goldPrimary uppercase">
+                            Area Logo Anda
+                        </span>
+                        <span class="block text-[11px] text-ivory/60 mt-0.5">
+                            Simpan file logo dengan nama <code class="text-goldLight">logo.png</code>
+                        </span>
+                    </div>
+                </div>
+                <!-- Badge Kolaborasi -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-charcoal border border-goldPrimary/40 mb-5 shadow-md max-w-full">
+                    <span class="w-2 h-2 rounded-full bg-goldPrimary animate-pulse shrink-0"></span>
+                    <span class="text-[11px] sm:text-sm font-semibold tracking-wider sm:tracking-widest uppercase text-goldLight truncate">
+                        Sholawat Modern &bull; Hadroh Habsy Al Banjari
+                    </span>
+                </div>
+
+                <!-- Slogan -->
+                <p class="font-playfair text-base sm:text-xl text-goldLight/90 mb-4 px-2">
+                    "Harmoni Religi & Modern dalam Setiap Momen Spesial Anda"
+                </p>
+
+                <!-- Deskripsi Singkat -->
+                <p class="text-ivory/75 w-full text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed mb-8 px-3 sm:px-6 lg:px-10">
+                    Menghadirkan nuansa syahdu sekaligus meriah melalui perpaduan aransemen <strong>Organ Tunggal / Keyboard Profesional</strong> dengan ketukan autentik <strong>Rebana Hadroh Habsyi Al Banjari</strong>. Siap memeriahkan Walimatul Ursy, Pengajian Akbar, Khitanan, hingga Acara Keluarga Anda.
+                </p>
+
+                <!-- Tombol CTA -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 px-2 sm:px-0">
+                    <button onclick="openDirectWhatsApp('Halo LEKDHUMUSIC Cinta Sholawat, saya ingin menanyakan ketersediaan jadwal dan informasi paket acara.')"
+                            class="w-full sm:w-auto btn-gold px-7 py-4 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2.5">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        Booking via WhatsApp
+                    </button>
+                    <a href="#paket"
+                       class="w-full sm:w-auto px-7 py-4 rounded-full font-semibold text-sm sm:text-base border border-goldPrimary/50 text-goldLight hover:bg-goldPrimary/10 transition flex items-center justify-center gap-2 min-h-[48px]">
+                        <span>Lihat Paket & Harga</span>
+                        <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Highlight Keunggulan Singkat -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-12 sm:mt-16 pt-8 sm:pt-10 border-t border-goldPrimary/20">
+                    <div class="p-3 rounded-2xl bg-charcoal/40 sm:bg-transparent">
+                        <div class="text-goldPrimary font-cinzel text-xl sm:text-3xl font-bold">100%</div>
+                        <div class="text-xs sm:text-sm text-ivory/70 mt-1">Aransemen Live & Syahdu</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-charcoal/40 sm:bg-transparent">
+                        <div class="text-goldPrimary font-cinzel text-xl sm:text-3xl font-bold">Full Team</div>
+                        <div class="text-xs sm:text-sm text-ivory/70 mt-1">Keyboard & Hadroh Habsyi</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-charcoal/40 sm:bg-transparent">
+                        <div class="text-goldPrimary font-cinzel text-xl sm:text-3xl font-bold">Pro Audio</div>
+                        <div class="text-xs sm:text-sm text-ivory/70 mt-1">Kualitas Suara Jernih</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-charcoal/40 sm:bg-transparent">
+                        <div class="text-goldPrimary font-cinzel text-xl sm:text-3xl font-bold">Fleksibel</div>
+                        <div class="text-xs sm:text-sm text-ivory/70 mt-1">Sesuai Konsep Acara</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. REKOMENDASI LAYANAN UNGGULAN                                       -->
+    <!-- ===================================================================== -->
+    <section id="layanan" class="py-16 sm:py-20 bg-charcoal/50 border-y border-goldPrimary/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-goldPrimary">Layanan Kami</span>
+                <h2 class="font-cinzel section-title font-bold text-gold-gradient mt-2 mb-3">
+                    Rekomendasi Hiburan Religi
+                </h2>
+                <p class="text-ivory/75 text-sm sm:text-base">
+                    Kami menyajikan konsep musik Islami yang berkelas, santun, dan dapat disesuaikan dengan skala maupun kebutuhan acara Anda.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Layanan 1 -->
+                <div class="luxury-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-goldPrimary/15 border border-goldPrimary/40 flex items-center justify-center text-goldPrimary text-2xl mb-5">
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+                        <h3 class="font-playfair text-xl font-bold text-ivory mb-3">
+                            Organ Tunggal Religi & Sholawat
+                        </h3>
+                        <p class="text-ivory/70 text-sm leading-relaxed">
+                            Iringan keyboard modern dengan gaya musik akustik, gambus, hingga pop Islami yang hangat dan elegan untuk acara keluarga maupun resepsi.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-goldPrimary/15 flex items-center text-xs text-goldLight font-medium">
+                        <i class="fa-solid fa-check-circle text-goldPrimary mr-2"></i> Cocok untuk ruang indoor & outdoor
+                    </div>
+                </div>
+
+                <!-- Layanan 2 -->
+                <div class="luxury-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-goldPrimary/15 border border-goldPrimary/40 flex items-center justify-center text-goldPrimary text-2xl mb-5">
+                            <i class="fa-solid fa-drum"></i>
+                        </div>
+                        <h3 class="font-playfair text-xl font-bold text-ivory mb-3">
+                            Kolaborasi Hadroh Habsyi & Keyboard
+                        </h3>
+                        <p class="text-ivory/70 text-sm leading-relaxed">
+                            Perpaduan harmonis antara tabuhan rebana Habsyi, keprak, bass hadroh, darbuka, dan melodi keyboard dengan vokal sholawat merdu.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-goldPrimary/15 flex items-center text-xs text-goldLight font-medium">
+                        <i class="fa-solid fa-check-circle text-goldPrimary mr-2"></i> Nuansa megah & penuh semangat
+                    </div>
+                </div>
+
+                <!-- Layanan 3 -->
+                <div class="luxury-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-goldPrimary/15 border border-goldPrimary/40 flex items-center justify-center text-goldPrimary text-2xl mb-5">
+                            <i class="fa-solid fa-mosque"></i>
+                        </div>
+                        <h3 class="font-playfair text-xl font-bold text-ivory mb-3">
+                            Walimatul Ursy & Majelis Sholawat
+                        </h3>
+                        <p class="text-ivory/70 text-sm leading-relaxed">
+                            Mengiringi prosesi kirab pengantin Islami, akad nikah, tasyakuran khitanan, peringatan Maulid Nabi, hingga pengajian akbar.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-goldPrimary/15 flex items-center text-xs text-goldLight font-medium">
+                        <i class="fa-solid fa-check-circle text-goldPrimary mr-2"></i> Susunan acara tertata rapi
+                    </div>
+                </div>
+
+                <!-- Layanan 4 -->
+                <div class="luxury-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-goldPrimary/15 border border-goldPrimary/40 flex items-center justify-center text-goldPrimary text-2xl mb-5">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </div>
+                        <h3 class="font-playfair text-xl font-bold text-ivory mb-3">
+                            Paket Sound System & Operator
+                        </h3>
+                        <p class="text-ivory/70 text-sm leading-relaxed">
+                            Dukungan tata suara jernih, mikrofon nirkabel untuk MC/penceramah, serta operator audio berpengalaman agar suara nyaman di telinga tamu.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-goldPrimary/15 flex items-center text-xs text-goldLight font-medium">
+                        <i class="fa-solid fa-check-circle text-goldPrimary mr-2"></i> Siap pakai tanpa repot
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. DAFTAR PAKET & HARGA                                               -->
+    <!-- ===================================================================== -->
+    <section id="paket" class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-goldPrimary">Pilihan Paket</span>
+                <h2 class="font-cinzel section-title font-bold text-gold-gradient mt-2 mb-3">
+                    Daftar Paket & Investasi Acara
+                </h2>
+                <p class="text-ivory/75 text-sm sm:text-base">
+                    Pilih paket yang paling sesuai dengan konsep acara Anda. Harga dapat disesuaikan kembali berdasarkan lokasi dan durasi acara.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- PAKET 1: KHIDMAT -->
+                <div class="luxury-card rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-charcoalLight text-goldLight border border-goldPrimary/30">
+                                Hemat & Elegan
+                            </span>
+                            <i class="fa-solid fa-keyboard text-goldPrimary text-xl"></i>
+                        </div>
+                        <h3 class="font-cinzel text-2xl font-bold text-ivory">Paket Khidmat</h3>
+                        <p class="text-ivory/65 text-sm mt-1">Organ Tunggal Religi & Vokalis</p>
+
+                        <div class="my-6 pb-6 border-b border-goldPrimary/20">
+                            <span class="text-xs text-ivory/60 block">Mulai dari</span>
+                            <span id="price-paket-1" class="font-cinzel text-3xl sm:text-4xl font-extrabold text-gold-gradient">
+                                Rp 1.500.000
+                            </span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-ivory/85">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>1 Player Keyboard / Organ Tunggal Profesional</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>1–2 Vokalis Sholawat & Lagu Religi</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>Durasi tampil fleksibel (hingga 3–4 jam acara)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>Request lagu sholawat & musik pengiring tamu</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-ivory/50">
+                                <i class="fa-solid fa-minus mt-1"></i>
+                                <span>Sound system menyesuaikan tuan rumah / opsional</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndBook('Paket Khidmat (Organ Tunggal Religi)')"
+                            class="mt-8 w-full min-h-[48px] py-3.5 px-6 rounded-xl font-semibold text-sm border border-goldPrimary text-goldLight hover:bg-goldPrimary hover:text-obsidian transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        Pesan Paket Khidmat
+                    </button>
+                </div>
+
+                <!-- PAKET 2: HARMONI (POPULER) -->
+                <div class="luxury-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative border-2 border-goldPrimary shadow-[0_0_40px_rgba(212,175,55,0.18)] mt-3 lg:mt-0">
+                    <!-- Badge Paling Diminati -->
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-goldLight via-goldPrimary to-goldDark text-obsidian text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
+                        <i class="fa-solid fa-star mr-1"></i> Paling Diminati
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-goldPrimary/20 text-goldLight border border-goldPrimary/40">
+                                Kolaborasi Favorit
+                            </span>
+                            <i class="fa-solid fa-drum text-goldPrimary text-xl"></i>
+                        </div>
+                        <h3 class="font-cinzel text-2xl font-bold text-gold-gradient">Paket Harmoni</h3>
+                        <p class="text-ivory/65 text-sm mt-1">Keyboard + Darbuka & Perkusi Habsyi</p>
+
+                        <div class="my-6 pb-6 border-b border-goldPrimary/20">
+                            <span class="text-xs text-ivory/60 block">Mulai dari</span>
+                            <span id="price-paket-2" class="font-cinzel text-3xl sm:text-4xl font-extrabold text-gold-gradient">
+                                Rp 2.500.000
+                            </span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-ivory/90">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>1 Player Keyboard Aransemen Modern & Gambus</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>1 Player Darbuka & Bass/Terbang Habsyi</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>2 Vokalis Utama Sholawat & Qasidah</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>Termasuk Sound System Standar Hajatan</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>Cocok untuk Resepsi Pernikahan & Khitanan</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndBook('Paket Harmoni (Keyboard + Darbuka & Vokalis)')"
+                            class="mt-8 w-full btn-gold py-4 px-6 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        Pesan Paket Harmoni
+                    </button>
+                </div>
+
+                <!-- PAKET 3: AKBAR KOLABORASI -->
+                <div class="luxury-card rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-charcoalLight text-goldLight border border-goldPrimary/30">
+                                Full Team Lengkap
+                            </span>
+                            <i class="fa-solid fa-crown text-goldPrimary text-xl"></i>
+                        </div>
+                        <h3 class="font-cinzel text-2xl font-bold text-ivory">Paket Akbar Kolaborasi</h3>
+                        <p class="text-ivory/65 text-sm mt-1">Full Hadroh Habsyi + Keyboard + Sound</p>
+
+                        <div class="my-6 pb-6 border-b border-goldPrimary/20">
+                            <span class="text-xs text-ivory/60 block">Mulai dari</span>
+                            <span id="price-paket-3" class="font-cinzel text-3xl sm:text-4xl font-extrabold text-gold-gradient">
+                                Rp 4.500.000
+                            </span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-ivory/85">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>Full Tim Hadroh Habsyi (Rebana, Bass, Keprak, Darbuka)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>1 Player Keyboard Profesional</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>Tim Vokalis Utama & Koor Sholawat</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>Full Sound System Kapasitas Besar + Operator</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-goldPrimary mt-1"></i>
+                                <span>Ideal untuk Pengajian Akbar, Maulid & Gedung</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectPackageAndBook('Paket Akbar Kolaborasi (Full Hadroh Habsyi + Keyboard + Sound)')"
+                            class="mt-8 w-full min-h-[48px] py-3.5 px-6 rounded-xl font-semibold text-sm border border-goldPrimary text-goldLight hover:bg-goldPrimary hover:text-obsidian transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        Pesan Paket Akbar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Catatan Paket Custom -->
+            <div class="mt-10 text-center">
+                <p class="text-xs sm:text-sm text-ivory/65">
+                    * Butuh penyesuaian personel atau tambahan durasi acara?
+                    <button onclick="openDirectWhatsApp('Halo LEKDHUMUSIC, saya ingin konsultasi paket custom sesuai anggaran dan konsep acara saya.')" class="text-goldPrimary underline hover:text-goldLight font-medium ml-1">
+                        Konsultasikan paket custom via WhatsApp
+                    </button>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. REPERTOAR LAGU SHOLAWAT & ARANSEMEN                                -->
+    <!-- ===================================================================== -->
+    <section id="repertoar" class="py-16 sm:py-20 bg-charcoal/50 border-y border-goldPrimary/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
+                <!-- Kolom Kiri: Penjelasan -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-goldPrimary">Daftar Repertoar</span>
+                    <h2 class="font-cinzel section-title font-bold text-gold-gradient mt-2 mb-3">
+                        Lantunan Sholawat & Musik Pilihan
+                    </h2>
+                    <p class="text-ivory/75 text-sm sm:text-base leading-relaxed mb-6">
+                        Setiap lagu dibawakan dengan aransemen khas <strong>LEKDHUMUSIC</strong> yang memadukan kelembutan tuts keyboard dengan dinamika tabuhan hadroh Habsyi. Tuan rumah juga bebas mengajukan daftar lagu favorit sebelum hari-H.
+                    </p>
+
+                    <!-- Filter Kategori Repertoar -->
+                    <div class="flex flex-wrap gap-2" id="repertoire-tabs">
+                        <button data-filter="all" class="rep-tab active px-4 py-2 rounded-full text-xs font-bold bg-goldPrimary text-obsidian transition">
+                            Semua Pilihan
+                        </button>
+                        <button data-filter="sholawat" class="rep-tab px-4 py-2 rounded-full text-xs font-semibold bg-charcoalLight text-ivory/80 border border-goldPrimary/30 hover:border-goldPrimary transition">
+                            Sholawat Populer
+                        </button>
+                        <button data-filter="wedding" class="rep-tab px-4 py-2 rounded-full text-xs font-semibold bg-charcoalLight text-ivory/80 border border-goldPrimary/30 hover:border-goldPrimary transition">
+                            Prosesi Walimah
+                        </button>
+                        <button data-filter="gambus" class="rep-tab px-4 py-2 rounded-full text-xs font-semibold bg-charcoalLight text-ivory/80 border border-goldPrimary/30 hover:border-goldPrimary transition">
+                            Gambus & Qasidah
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Daftar Lagu Interaktif -->
+                <div class="lg:col-span-7">
+                    <div class="luxury-card rounded-3xl p-5 sm:p-7 space-y-3" id="repertoire-list">
+                        <!-- Item 1 -->
+                        <div data-category="sholawat" class="rep-item flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/70 border border-goldPrimary/15 hover:border-goldPrimary/50 transition">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-goldPrimary/15 flex items-center justify-center text-goldPrimary font-cinzel font-bold text-sm shrink-0">
+                                    01
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-ivory text-sm sm:text-base">Sholawat Jibril & Mughrom</h4>
+                                    <p class="text-xs text-ivory/60">Aransemen Keyboard Akustik + Darbuka</p>
+                                </div>
+                            </div>
+                            <div class="flex items-end gap-1 h-6 px-2 shrink-0" title="Aransemen Unggulan">
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div data-category="wedding" class="rep-item flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/70 border border-goldPrimary/15 hover:border-goldPrimary/50 transition">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-goldPrimary/15 flex items-center justify-center text-goldPrimary font-cinzel font-bold text-sm shrink-0">
+                                    02
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-ivory text-sm sm:text-base">Barakallahu Lakuma & Mabruk Alfa Mabruk</h4>
+                                    <p class="text-xs text-ivory/60">Spesial Kirab Pengantin & Walimatul Ursy</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-goldPrimary/15 text-goldLight border border-goldPrimary/30 shrink-0">
+                                Walimah
+                            </span>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div data-category="sholawat" class="rep-item flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/70 border border-goldPrimary/15 hover:border-goldPrimary/50 transition">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-goldPrimary/15 flex items-center justify-center text-goldPrimary font-cinzel font-bold text-sm shrink-0">
+                                    03
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-ivory text-sm sm:text-base">Mahallul Qiyam (Ya Nabi Salam 'Alaika)</h4>
+                                    <p class="text-xs text-ivory/60">Full Kolaborasi Hadroh Habsyi & Keyboard</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-goldPrimary/15 text-goldLight border border-goldPrimary/30 shrink-0">
+                                Habsyi
+                            </span>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div data-category="gambus" class="rep-item flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/70 border border-goldPrimary/15 hover:border-goldPrimary/50 transition">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-goldPrimary/15 flex items-center justify-center text-goldPrimary font-cinzel font-bold text-sm shrink-0">
+                                    04
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-ivory text-sm sm:text-base">Deen Assalam, Rohman Ya Rohman & Qomarun</h4>
+                                    <p class="text-xs text-ivory/60">Medley Gambus Modern & Solo Darbuka</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-goldPrimary/15 text-goldLight border border-goldPrimary/30 shrink-0">
+                                Gambus
+                            </span>
+                        </div>
+
+                        <!-- Item 5 -->
+                        <div data-category="wedding" class="rep-item flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/70 border border-goldPrimary/15 hover:border-goldPrimary/50 transition">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-goldPrimary/15 flex items-center justify-center text-goldPrimary font-cinzel font-bold text-sm shrink-0">
+                                    05
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-ivory text-sm sm:text-base">Instrumen Piano Religi (Sesi Jamuan Tamu)</h4>
+                                    <p class="text-xs text-ivory/60">Alunan Tuts Piano Lembut & Menenangkan</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-goldPrimary/15 text-goldLight border border-goldPrimary/30 shrink-0">
+                                Instrumental
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. LOKASI STUDIO / BASECAMP & GOOGLE MAPS                             -->
+    <!-- ===================================================================== -->
+    <section id="lokasi" class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-goldPrimary">Jangkauan & Studio</span>
+                <h2 class="font-cinzel section-title font-bold text-gold-gradient mt-2 mb-3">
+                    Lokasi Basecamp LEKDHUMUSIC
+                </h2>
+                <p class="text-ivory/75 text-sm sm:text-base">
+                    Melayani panggilan acara di wilayah Ngrambe, Kabupaten Ngawi, dan sekitarnya (Jawa Timur & Jawa Tengah).
+                </p>
+            </div>
+
+            <div class="luxury-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Info Alamat -->
+                <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between bg-charcoal">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-goldPrimary text-xs font-bold uppercase tracking-widest mb-3">
+                            <i class="fa-solid fa-location-dot"></i> Studio & Manajemen
+                        </div>
+                        <h3 class="font-cinzel text-2xl font-bold text-ivory mb-4">
+                            LEKDHUMUSIC Cinta Sholawat
+                        </h3>
+                        <p id="display-address" class="text-ivory/80 text-sm sm:text-base leading-relaxed mb-6">
+                            Kec. Ngrambe, Kabupaten Ngawi, Jawa Timur 63263
+                        </p>
+
+                        <div class="space-y-4 text-sm text-ivory/75 border-t border-goldPrimary/20 pt-6">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-clock text-goldPrimary mt-1"></i>
+                                <div>
+                                    <strong class="text-ivory block">Jam Konsultasi & Survei:</strong>
+                                    <span>Setiap Hari, Pukul 08.00 – 21.00 WIB</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-route text-goldPrimary mt-1"></i>
+                                <div>
+                                    <strong class="text-ivory block">Area Layanan:</strong>
+                                    <span>Ngawi, Magetan, Madiun, Karanganyar, Sragen & Sekitarnya</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-goldPrimary/20">
+                        <a id="maps-direct-link" href="https://maps.google.com/?q=Ngrambe,Ngawi,Jawa+Timur" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 px-5 rounded-xl border border-goldPrimary text-goldLight hover:bg-goldPrimary hover:text-obsidian font-semibold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            Buka di Google Maps
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Google Maps Embed -->
+                <div class="lg:col-span-7 min-h-[340px] sm:min-h-[420px] bg-obsidian relative">
+                    <iframe
+                        title="Peta Lokasi LEKDHUMUSIC Ngrambe Ngawi"
+                        src="https://www.google.com/maps?q=Ngrambe,Ngawi,Jawa+Timur&output=embed"
+                        class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0 grayscale contrast-125 invert-[90%] hue-rotate-180 opacity-90"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. KONTAK & FORMULIR BOOKING CEPAT WHATSAPP                           -->
+    <!-- ===================================================================== -->
+    <section id="kontak" class="py-16 sm:py-20 bg-charcoal/60 border-t border-goldPrimary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
+                <!-- Kolom Kiri: Kartu Kontak Resmi -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.25em] text-goldPrimary">Hubungi Kami</span>
+                        <h2 class="font-cinzel section-title font-bold text-gold-gradient mt-2 mb-3">
+                            Amankan Tanggal Acara Anda
+                        </h2>
+                        <p class="text-ivory/75 text-sm sm:text-base leading-relaxed">
+                            Jadwal akhir pekan dan bulan baik sering terisi lebih awal. Hubungi admin <strong>LEKDHUMUSIC</strong> sekarang untuk cek ketersediaan tanggal.
+                        </p>
+                    </div>
+
+                    <!-- Kartu Info Kontak -->
+                    <div class="luxury-card rounded-2xl p-6 space-y-5">
+                        <!-- WhatsApp / Telepon -->
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-xl shrink-0">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-ivory/60 block">WhatsApp / Telepon Admin</span>
+                                    <span id="display-phone" class="font-bold text-ivory text-base sm:text-lg tracking-wide">
+                                        +62 812-3456-7890
+                                    </span>
+                                </div>
+                            </div>
+                            <button onclick="copyPhoneNumber()" class="p-2.5 rounded-xl bg-charcoalLight border border-goldPrimary/30 text-goldLight hover:border-goldPrimary text-xs shrink-0" title="Salin Nomor">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <!-- Instagram -->
+                        <div class="flex items-center gap-4 pt-4 border-t border-goldPrimary/15">
+                            <div class="w-12 h-12 rounded-xl bg-goldPrimary/15 border border-goldPrimary/40 flex items-center justify-center text-goldPrimary text-xl shrink-0">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-ivory/60 block">Instagram Dokumentasi</span>
+                                <span id="display-instagram" class="font-semibold text-ivory text-sm sm:text-base">
+                                    @lekdhumusic.official
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- YouTube -->
+                        <div class="flex items-center gap-4 pt-4 border-t border-goldPrimary/15">
+                            <div class="w-12 h-12 rounded-xl bg-goldPrimary/15 border border-goldPrimary/40 flex items-center justify-center text-goldPrimary text-xl shrink-0">
+                                <i class="fa-brands fa-youtube"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-ivory/60 block">Channel YouTube Live</span>
+                                <span id="display-youtube" class="font-semibold text-ivory text-sm sm:text-base">
+                                    LEKDHUMUSIC Official
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Form Booking Cepat -->
+                <div class="lg:col-span-7">
+                    <div class="luxury-card rounded-3xl p-6 sm:p-10">
+                        <h3 class="font-cinzel text-xl sm:text-2xl font-bold text-goldLight mb-2">
+                            Formulir Cek Jadwal & Booking
+                        </h3>
+                        <p class="text-ivory/65 text-xs sm:text-sm mb-6">
+                            Isi data singkat di bawah ini, lalu klik kirim untuk langsung terhubung ke chat WhatsApp kami.
+                        </p>
+
+                        <form id="booking-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="customer-name" class="block text-xs font-semibold uppercase tracking-wider text-goldLight/90 mb-2">
+                                        Nama Lengkap *
+                                    </label>
+                                    <input type="text" id="customer-name" required placeholder="Contoh: Bpk. Ahmad Fauzi"
+                                           class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-goldPrimary/30 text-ivory placeholder-ivory/40 focus:outline-none focus:border-goldPrimary text-sm">
+                                </div>
+                                <div>
+                                    <label for="event-date" class="block text-xs font-semibold uppercase tracking-wider text-goldLight/90 mb-2">
+                                        Rencana Tanggal Acara *
+                                    </label>
+                                    <input type="date" id="event-date" required
+                                           class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-goldPrimary/30 text-ivory focus:outline-none focus:border-goldPrimary text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="event-type" class="block text-xs font-semibold uppercase tracking-wider text-goldLight/90 mb-2">
+                                        Jenis Acara
+                                    </label>
+                                    <select id="event-type"
+                                            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-goldPrimary/30 text-ivory focus:outline-none focus:border-goldPrimary text-sm">
+                                        <option value="Walimatul Ursy / Resepsi Pernikahan">Walimatul Ursy / Resepsi Pernikahan</option>
+                                        <option value="Tasyakuran Khitanan">Tasyakuran Khitanan</option>
+                                        <option value="Pengajian Akbar / Maulid Nabi">Pengajian Akbar / Maulid Nabi</option>
+                                        <option value="Acara Keluarga / Syukuran">Acara Keluarga / Syukuran</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="package-select" class="block text-xs font-semibold uppercase tracking-wider text-goldLight/90 mb-2">
+                                        Pilihan Paket
+                                    </label>
+                                    <select id="package-select"
+                                            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-goldPrimary/30 text-ivory focus:outline-none focus:border-goldPrimary text-sm">
+                                        <option value="Paket Khidmat (Organ Tunggal Religi)">Paket Khidmat (Organ Tunggal Religi)</option>
+                                        <option value="Paket Harmoni (Keyboard + Darbuka & Vokalis)" selected>Paket Harmoni (Keyboard + Darbuka & Vokalis)</option>
+                                        <option value="Paket Akbar Kolaborasi (Full Hadroh Habsyi + Keyboard + Sound)">Paket Akbar Kolaborasi (Full Hadroh + Keyboard)</option>
+                                        <option value="Paket Custom / Konsultasi Dulu">Paket Custom / Konsultasi Dulu</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="event-location" class="block text-xs font-semibold uppercase tracking-wider text-goldLight/90 mb-2">
+                                    Alamat / Lokasi Acara *
+                                </label>
+                                <input type="text" id="event-location" required placeholder="Contoh: Ds. Ngrambe, Kec. Ngrambe, Kab. Ngawi"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-goldPrimary/30 text-ivory placeholder-ivory/40 focus:outline-none focus:border-goldPrimary text-sm">
+                            </div>
+
+                            <div>
+                                <label for="event-notes" class="block text-xs font-semibold uppercase tracking-wider text-goldLight/90 mb-2">
+                                    Catatan Tambahan (Opsional)
+                                </label>
+                                <textarea id="event-notes" rows="2" placeholder="Contoh: Acara dimulai pagi jam 09.00 WIB, butuh tambahan mikrofon untuk MC..."
+                                          class="w-full px-4 py-3 rounded-xl bg-obsidian border border-goldPrimary/30 text-ivory placeholder-ivory/40 focus:outline-none focus:border-goldPrimary text-sm"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full btn-gold py-4 px-6 rounded-xl font-bold text-base flex items-center justify-center gap-2.5 mt-2">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                Kirim Pesan Booking ke WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-obsidian border-t border-goldPrimary/20 pt-10 pb-24 sm:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <span class="font-cinzel font-bold text-lg text-gold-gradient">LEKDHUMUSIC</span>
+                <span class="text-xs text-goldLight/80 uppercase tracking-widest ml-2">&bull; Cinta Sholawat</span>
+                <p class="text-xs text-ivory/55 mt-1">
+                    Harmoni Keyboard Modern & Hadroh Habsyi &mdash; Ngawi, Jawa Timur.
+                </p>
+            </div>
+            <div class="text-xs text-ivory/50">
+                &copy; <span id="current-year"></span> LEKDHUMUSIC. Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- KONTROL MUSIK MELAYANG (KIRI BAWAH - UKURAN TERKUNCI RAPI DI HP)      -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 flex items-center gap-2">
+        <button id="music-toggle-btn"
+                onclick="toggleBackgroundMusic()"
+                aria-label="Putar atau Jeda Musik Latar Sholawat"
+                class="flex items-center gap-2.5 pl-3 pr-4 py-2.5 rounded-full bg-charcoal/95 backdrop-blur-md border border-goldPrimary/60 text-goldLight shadow-[0_8px_25px_rgba(0,0,0,0.65)] hover:border-goldLight active:scale-95 transition min-h-[46px]">
+            <span id="music-icon-wrap" class="w-7 h-7 rounded-full bg-goldPrimary/20 flex items-center justify-center text-goldPrimary shrink-0">
+                <svg id="music-svg-play" width="18" height="18" class="floating-icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg id="music-svg-pause" width="18" height="18" class="floating-icon-svg hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+            </span>
+            <div class="text-left leading-tight">
+                <span id="music-status-label" class="block text-[11px] sm:text-xs font-bold text-goldLight">
+                    Putar Sholawat
+                </span>
+                <span class="block text-[10px] text-ivory/60">
+                    Harmoni Religi
+                </span>
+            </div>
+            <div class="flex items-end gap-0.5 h-4 ml-1 shrink-0">
+                <span class="eq-bar paused music-eq"></span>
+                <span class="eq-bar paused music-eq"></span>
+                <span class="eq-bar paused music-eq"></span>
+            </div>
+        </button>
+    </div>
+
+    <!-- Tombol WhatsApp Melayang (Kanan Bawah - Terpisah Rapi dari Tombol Musik) -->
+    <button onclick="openDirectWhatsApp('Assalamu\'alaikum admin LEKDHUMUSIC Cinta Sholawat, saya mau tanya info booking acara.')"
+            aria-label="Chat WhatsApp"
+            class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-13 h-13 sm:w-14 sm:h-14 p-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-white shadow-[0_8px_25px_rgba(16,185,129,0.45)] flex items-center justify-center text-2xl transition">
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
+
+    <!-- Notifikasi Toast Pengganti alert() -->
+    <div id="toast-notification" class="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-24 z-50 hidden bg-charcoal/95 backdrop-blur-md border border-goldPrimary text-ivory px-4 py-3.5 rounded-xl shadow-2xl text-xs sm:text-sm flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-goldPrimary text-lg shrink-0"></i>
+        <span id="toast-message">Pesan berhasil diproses!</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERAKTIF & PEMUTAR MUSIK SHOLAWAT AUTOPLAY               -->
+    <!-- ===================================================================== -->
+    <script>
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyTimer = null;
+        let noteStep = 0;
+        let userManuallyPaused = false;
+
+        const SHOLAWAT_MELODY = [
+            { freq: 293.66, dur: 0.55 },
+            { freq: 349.23, dur: 0.55 },
+            { freq: 392.00, dur: 0.55 },
+            { freq: 440.00, dur: 1.10 },
+            { freq: 466.16, dur: 0.55 },
+            { freq: 440.00, dur: 0.55 },
+            { freq: 392.00, dur: 0.55 },
+            { freq: 349.23, dur: 1.10 },
+            { freq: 392.00, dur: 0.55 },
+            { freq: 440.00, dur: 0.55 },
+            { freq: 392.00, dur: 0.55 },
+            { freq: 349.23, dur: 0.55 },
+            { freq: 311.13, dur: 0.55 },
+            { freq: 293.66, dur: 0.80 },
+            { freq: 349.23, dur: 0.35 },
+            { freq: 392.00, dur: 0.35 },
+            { freq: 440.00, dur: 0.35 }
+        ];
+
+        function updateMusicUI(playing) {
+            const svgPlay = document.getElementById('music-svg-play');
+            const svgPause = document.getElementById('music-svg-pause');
+            const label = document.getElementById('music-status-label');
+            const eqBars = document.querySelectorAll('.music-eq');
+
+            if (playing) {
+                svgPlay.classList.add('hidden');
+                svgPause.classList.remove('hidden');
+                label.textContent = 'Musik Aktif';
+                eqBars.forEach(bar => bar.classList.remove('paused'));
+            } else {
+                svgPause.classList.add('hidden');
+                svgPlay.classList.remove('hidden');
+                label.textContent = 'Putar Sholawat';
+                eqBars.forEach(bar => bar.classList.add('paused'));
+            }
+        }
+
+        function playSoftPianoNote(freq, duration) {
+            if (!audioCtx || audioCtx.state !== 'running') return;
+            const now = audioCtx.currentTime;
+
+            const oscMain = audioCtx.createOscillator();
+            const oscHarmonic = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            oscMain.type = 'sine';
+            oscMain.frequency.setValueAtTime(freq, now);
+
+            oscHarmonic.type = 'triangle';
+            oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+            const harmonicGain = audioCtx.createGain();
+            harmonicGain.gain.setValueAtTime(0.5, now);
+
+            gainNode.gain.setValueAtTime(0.0001, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.5, now + 0.08);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.6);
+
+            oscMain.connect(gainNode);
+            oscHarmonic.connect(harmonicGain);
+            harmonicGain.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            oscMain.start(now);
+            oscHarmonic.start(now);
+            oscMain.stop(now + duration + 0.65);
+            oscHarmonic.stop(now + duration + 0.65);
+        }
+
+        function startSynthesizedMelody() {
+            if (melodyTimer) clearTimeout(melodyTimer);
+
+            function stepLoop() {
+                if (!isMusicPlaying) return;
+                const currentNote = SHOLAWAT_MELODY[noteStep % SHOLAWAT_MELODY.length];
+                playSoftPianoNote(currentNote.freq, currentNote.dur);
+                noteStep++;
+                melodyTimer = setTimeout(stepLoop, currentNote.dur * 1000);
+            }
+
+            stepLoop();
+        }
+
+        async function startBackgroundMusic() {
+            if (isMusicPlaying || userManuallyPaused) return;
+
+            const audioEl = document.getElementById('bg-audio-element');
+
+            if (CONFIG.customAudioUrl && CONFIG.customAudioUrl.trim() !== "") {
+                if (!audioEl.src) {
+                    audioEl.src = CONFIG.customAudioUrl.trim();
+                    audioEl.volume = 0.45;
+                }
+                try {
+                    await audioEl.play();
+                    isMusicPlaying = true;
+                    updateMusicUI(true);
+                    removeInteractionUnlockers();
+                } catch (err) {
+                    // Menunggu sentuhan pertama pengguna
+                }
+                return;
+            }
+
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    await audioCtx.resume();
+                }
+                if (audioCtx.state === 'running') {
+                    isMusicPlaying = true;
+                    updateMusicUI(true);
+                    startSynthesizedMelody();
+                    removeInteractionUnlockers();
+                }
+            } catch (err) {
+                // Menunggu sentuhan pertama pengguna di layar HP
+            }
+        }
+
+        function stopBackgroundMusic() {
+            isMusicPlaying = false;
+            if (melodyTimer) clearTimeout(melodyTimer);
+
+            const audioEl = document.getElementById('bg-audio-element');
+            if (audioEl && !audioEl.paused) {
+                audioEl.pause();
+            }
+            if (audioCtx && audioCtx.state === 'running') {
+                audioCtx.suspend();
+            }
+            updateMusicUI(false);
+        }
+
+        function toggleBackgroundMusic() {
+            if (isMusicPlaying) {
+                userManuallyPaused = true;
+                stopBackgroundMusic();
+                showToast('Musik latar dijeda.');
+            } else {
+                userManuallyPaused = false;
+                startBackgroundMusic();
+                showToast('Memutar harmoni sholawat LEKDHUMUSIC...');
+            }
+        }
+
+        function handleFirstUserInteraction() {
+            if (!isMusicPlaying && !userManuallyPaused) {
+                startBackgroundMusic();
+            }
+        }
+
+        function removeInteractionUnlockers() {
+            ['touchstart', 'click', 'scroll', 'keydown'].forEach(evt => {
+                window.removeEventListener(evt, handleFirstUserInteraction);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            document.getElementById('display-phone').textContent = CONFIG.displayPhone;
+            document.getElementById('display-instagram').textContent = CONFIG.instagramHandle;
+            document.getElementById('display-youtube').textContent = CONFIG.youtubeChannel;
+            document.getElementById('display-address').textContent = CONFIG.address;
+            document.getElementById('maps-direct-link').href = CONFIG.googleMapsUrl;
+
+            document.getElementById('price-paket-1').textContent = CONFIG.prices.paket1;
+            document.getElementById('price-paket-2').textContent = CONFIG.prices.paket2;
+            document.getElementById('price-paket-3').textContent = CONFIG.prices.paket3;
+
+            startBackgroundMusic();
+
+            ['touchstart', 'click', 'scroll', 'keydown'].forEach(evt => {
+                window.addEventListener(evt, handleFirstUserInteraction, { passive: true });
+            });
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && isMusicPlaying) {
+                stopBackgroundMusic();
+            } else if (!document.hidden && !userManuallyPaused) {
+                startBackgroundMusic();
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function copyPhoneNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = CONFIG.displayPhone;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Nomor WhatsApp berhasil disalin!');
+        }
+
+        function openDirectWhatsApp(text) {
+            const encodedText = encodeURIComponent(text);
+            const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodedText}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function selectPackageAndBook(packageName) {
+            const selectEl = document.getElementById('package-select');
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (selectEl.options[i].value === packageName) {
+                    selectEl.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById('kontak').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Paket dipilih: ${packageName}`);
+        }
+
+        const repTabs = document.querySelectorAll('.rep-tab');
+        const repItems = document.querySelectorAll('.rep-item');
+
+        repTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                repTabs.forEach(t => {
+                    t.classList.remove('bg-goldPrimary', 'text-obsidian', 'font-bold');
+                    t.classList.add('bg-charcoalLight', 'text-ivory/80', 'font-semibold');
+                });
+                tab.classList.remove('bg-charcoalLight', 'text-ivory/80', 'font-semibold');
+                tab.classList.add('bg-goldPrimary', 'text-obsidian', 'font-bold');
+
+                const filter = tab.getAttribute('data-filter');
+                repItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        document.getElementById('booking-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('customer-name').value.trim();
+            const rawDate = document.getElementById('event-date').value;
+            const eventType = document.getElementById('event-type').value;
+            const pkg = document.getElementById('package-select').value;
+            const location = document.getElementById('event-location').value.trim();
+            const notes = document.getElementById('event-notes').value.trim();
+
+            let formattedDate = rawDate;
+            if (rawDate && rawDate.includes('-')) {
+                const parts = rawDate.split('-');
+                formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
+            }
+
+            const message =
+`Assalamu'alaikum *LEKDHUMUSIC - Cinta Sholawat*,
+Saya ingin menanyakan ketersediaan jadwal & booking acara dengan detail berikut:
+
+• *Nama:* ${name}
+• *Tanggal Acara:* ${formattedDate}
+• *Jenis Acara:* ${eventType}
+• *Pilihan Paket:* ${pkg}
+• *Lokasi Acara:* ${location}
+${notes ? `• *Catatan:* ${notes}\n` : ''}
+Mohon informasinya apakah tanggal tersebut masih tersedia. Terima kasih.`;
+
+            showToast('Mengarahkan ke WhatsApp...');
+            openDirectWhatsApp(message);
+        });
+    </script>
+</body>
+</html>
